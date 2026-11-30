@@ -51,6 +51,15 @@ def build(out, V):
     s = re.sub(r'<meta name="twitter:description" content="[^"]*">',
                '<meta name="twitter:description" content="%s">' % V["DESC"], s, count=1)
 
+    # ---- social tags must point at THIS page, not the main one ----
+    page_url = "https://dhritigupta7.github.io/canteen-sudharega-india/" + out
+    s = re.sub(r'<meta property="og:url" content="[^"]*">',
+               '<meta property="og:url" content="%s">' % page_url, s, count=1)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">',
+               '<meta property="og:title" content="%s">' % V["TITLE"], s, count=1)
+    s = re.sub(r'<meta name="twitter:title" content="[^"]*">',
+               '<meta name="twitter:title" content="%s">' % V["TITLE"], s, count=1)
+
     # ---- hide the two school/college toggles, mark the active tab ----
     s = rep(s, ".tapHint{margin:2px 0 8px}",
                ".tapHint{margin:2px 0 8px}\n.seg[aria-label=\"Institution type\"],.segboard{display:none!important}",
