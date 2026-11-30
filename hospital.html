@@ -45,7 +45,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .demo b{color:var(--butter)}
 
 /* logo */
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brandmark{display:block;width:fit-content;margin:4px auto 22px;line-height:0}
+.brandmark img{display:block;width:210px;max-width:62vw;height:auto}
 .logo{display:inline-block;text-decoration:none;line-height:0}
 .logo img{display:block;width:116px;height:auto}
 .logo.sm img{width:96px}
@@ -53,7 +54,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .top a.jump{font-size:14px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center;padding:22px 0 60px}
+/* One column, so the page reads logo -> demand -> sign -> live count,
+   which is how a petition reads rather than a product page. */
+.hero{display:block;padding:4px 0 46px}
+.hero > div{max-width:720px;margin:0 auto;text-align:center}
+.hero .ctas{margin:0 auto}
+.counter{max-width:720px;margin:30px auto 0}
 .tag{display:inline-block;background:var(--butter);border:2px solid var(--ink);padding:3px 12px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:20px}
 .hero h1{font-size:clamp(34px,5.2vw,58px);letter-spacing:-.035em;margin-bottom:30px}
 .hero h1 em{font-style:normal;color:var(--red);background:linear-gradient(transparent 62%,var(--butter) 62%,var(--butter) 90%,transparent 90%)}
@@ -178,7 +184,8 @@ textarea.in{min-height:84px;resize:vertical}
 .photos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tapHint{margin:2px 0 8px}
 .seg[aria-label="Institution type"],.segboard{display:none!important}
-.tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 10px;margin:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:16px 0 14px;margin:0;justify-content:flex-start}
+@media (min-width:760px){ .tabs{justify-content:center} }
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
 .tabs a[aria-current=page]{background:var(--red);color:#fff}
@@ -256,17 +263,16 @@ textarea.short{min-height:64px}
 <div class="demo" id="demoBanner" hidden><b>Preview mode</b>: sample data only. Paste your Google Sheet link into <code>API_URL</code> to go live (see SETUP.md).</div>
 
 <div class="wrap">
-  <nav class="top">
-    <a class="logo" href="#" aria-label="Canteen Sudharega India"><img src="logo.png" width="300" height="480" alt="Canteen Sudharega India"></a>
-    <a class="jump" href="#board">See the list ↓</a>
-  </nav>
-
   <nav class="tabs" aria-label="Campaigns">
     <a href="index.html">🎓 Schools &amp; colleges</a>
     <a href="hospital.html" aria-current="page">🏥 Hospitals</a>
     <a href="office.html">🏢 Offices</a>
     <a href="pledge.html">🤝 Take the pledge</a>
   </nav>
+
+  <a class="brandmark" href="#" aria-label="Canteen Sudharega India">
+    <img src="logo.png" width="300" height="480" alt="Canteen Sudharega India">
+  </a>
 
   <section class="hero">
     <div>
