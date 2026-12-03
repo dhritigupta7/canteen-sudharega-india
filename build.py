@@ -79,10 +79,6 @@ def build(out, V):
                "<p class=\"board-sub\">%s ranked by the number of people who signed, with the average report-card grade %s gave their canteen.</p>" % (NSC, V["WHO"]), "board sub")
     s = rep(s, 'placeholder="Search your school, college or city…"',
                'placeholder="Search your %s or city…"' % N, "search placeholder")
-    s = rep(s, "Public voices backing the demand for hygienic, healthy canteens in every school and college.",
-               "Public voices backing the demand for hygienic, healthy canteens in every %s." % N, "celebs sub")
-    s = rep(s, "We publish only campus names, cities, counts and average grades.",
-               "We publish only %s names, cities, counts and average grades." % N, "footer privacy")
     s = rep(s, '<p class="sub">Sign the petition for your campus. Takes under a minute.</p>',
                '<p class="sub">Sign the petition for your %s. Takes under a minute.</p>' % N, "sheet sub")
     s = rep(s, '<label class="f" for="inst" id="instLbl">College name</label>',

@@ -247,6 +247,12 @@ textarea.short{min-height:64px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+.brandmark{display:block;width:fit-content;margin:4px auto 22px;line-height:0}
+.brandmark img{display:block;width:140px;max-width:40vw;height:auto}
+@media (min-width:900px){ .brandmark img{width:190px} }
+body{padding-bottom:86px}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:block;z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sticky button{width:100%;border:2.5px solid var(--ink);border-radius:14px;padding:14px;font-weight:700;color:#fff;background:var(--red);box-shadow:3px 3px 0 var(--ink);font-size:16px;cursor:pointer}
 .pledge-form{max-width:640px}
 .pledge-form .f{margin-top:16px}
 select.in{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%236E5F55' stroke-width='2'/></svg>") no-repeat right 14px center;background-size:12px;padding-right:38px;cursor:pointer}
@@ -281,7 +287,7 @@ select.in{appearance:none;-webkit-appearance:none;background:#fff url("data:imag
   </nav>
 
   <a class="brandmark" href="index.html" aria-label="Canteen Sudharega India">
-    <img src="logo.png" width="300" height="480" alt="Canteen Sudharega India">
+    <img src="logo.png" width="640" height="1024" alt="Canteen Sudharega India">
   </a>
 
   <section class="hero">
@@ -398,12 +404,6 @@ select.in{appearance:none;-webkit-appearance:none;background:#fff url("data:imag
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div><span class="logo sm"><img src="logo.png" width="300" height="480" alt="Canteen Sudharega India"></span><br><br>A movement for hygienic and healthy campus food.</div>
-    <div><b>Contact details stay private.</b><br>We publish the institution's name, city, commitments and timeframe — and only with permission.<br>Pledges may be verified before they are published.</div>
-  </div>
-</footer>
 
 <script>
 const CONFIG = {
@@ -522,7 +522,13 @@ $("#pform").addEventListener("submit", async e => {
   } finally { btn.disabled = false; btn.textContent = "Submit our pledge"; }
 });
 
+document.getElementById("toPledge").addEventListener("click", () => {
+  document.getElementById("pform").scrollIntoView({behavior:"smooth", block:"start"});
+  setTimeout(() => $("#pplace").focus(), 500);
+});
+
 loadWall();
 </script>
+<div class="sticky" id="sticky"><button type="button" id="toPledge">🤝 Take the pledge →</button></div>
 </body>
 </html>

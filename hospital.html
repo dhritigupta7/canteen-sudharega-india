@@ -46,7 +46,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* logo */
 .brandmark{display:block;width:fit-content;margin:4px auto 22px;line-height:0}
-.brandmark img{display:block;width:210px;max-width:62vw;height:auto}
+.brandmark img{display:block;width:140px;max-width:40vw;height:auto}
+/* the sticky bar is always on screen, so the page needs room beneath it */
+body{padding-bottom:86px}
 .logo{display:inline-block;text-decoration:none;line-height:0}
 .logo img{display:block;width:116px;height:auto}
 .logo.sm img{width:96px}
@@ -61,9 +63,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero .ctas{margin:0 auto}
 .counter{max-width:720px;margin:30px auto 0}
 .tag{display:inline-block;background:var(--butter);border:2px solid var(--ink);padding:3px 12px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-2deg);margin-bottom:20px}
-.hero h1{font-size:clamp(34px,5.2vw,58px);letter-spacing:-.035em;margin-bottom:30px}
+.hero h1{font-size:clamp(30px,4.8vw,52px);letter-spacing:-.035em;margin:22px 0 0}
 .hero h1 em{font-style:normal;color:var(--red);background:linear-gradient(transparent 62%,var(--butter) 62%,var(--butter) 90%,transparent 90%)}
-.ctas{max-width:480px}
+.ctas{max-width:480px;margin:0 auto}
 .cta{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:2.5px solid var(--ink);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;color:#fff;background:var(--red)}
 .cta:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .cta:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
@@ -101,8 +103,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .shot-lead{margin:24px auto 8px;max-width:900px;text-align:center}
 .shot-lead figcaption{margin-top:10px;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:17px;color:var(--red)}
 .dm{border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:22px;background:rgba(0,0,0,.12)}
-.dm .ic{font-size:30px}
-.dm .n{font-weight:700;font-size:13px;color:var(--butter);letter-spacing:.1em;margin-top:6px}
+.dm .n{font-weight:700;font-size:19px;color:var(--butter);letter-spacing:.08em;margin-top:0}
 .dm h3{font-size:23px;margin:6px 0 8px}
 .dm p{margin:0;color:#F1DFD2;font-size:15px}
 
@@ -142,7 +143,7 @@ footer{padding:40px 0 60px;border-top:2px solid var(--ink);margin-top:30px;font-
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer b{color:var(--ink)}
 
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:none;z-index:20;transition:transform .25s,opacity .25s}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;display:block;z-index:20;transition:transform .25s,opacity .25s;padding-bottom:env(safe-area-inset-bottom,0px)}
 .sticky.hide{transform:translateY(120%);opacity:0;pointer-events:none}
 .sticky button{width:100%;border:2.5px solid var(--ink);border-radius:14px;padding:14px;font-weight:700;color:#fff;background:var(--red);box-shadow:3px 3px 0 var(--ink);font-size:16px}
 
@@ -265,12 +266,12 @@ textarea.short{min-height:64px}
   .tabs{padding:22px 0 18px;gap:10px}
   .tabs a{font-size:15px;padding:11px 18px}
 
-  .brandmark{margin:6px auto 26px}
-  .brandmark img{width:270px}
+  .brandmark{margin:6px auto 22px}
+  .brandmark img{width:190px}
 
   .hero{padding:6px 0 64px}
   .hero > div{max-width:880px}
-  .hero h1{font-size:60px;margin-bottom:34px}
+  .hero h1{font-size:54px;margin:26px 0 0}
   .tag{font-size:14px;margin-bottom:24px}
 
   .ctas{max-width:560px}
@@ -294,7 +295,7 @@ textarea.short{min-height:64px}
 
 @media (min-width:1200px){
   .hero h1{font-size:66px}
-  .brandmark img{width:300px}
+  .brandmark img{width:210px}
 }
 </style>
 <script type="text/javascript">
@@ -318,13 +319,12 @@ textarea.short{min-height:64px}
   </nav>
 
   <a class="brandmark" href="#" aria-label="Canteen Sudharega India">
-    <img src="logo.png" width="300" height="480" alt="Canteen Sudharega India">
+    <img src="logo.png" width="640" height="1024" alt="Canteen Sudharega India">
   </a>
 
   <section class="hero">
     <div>
       <span class="tag">📣 National hospital petition</span>
-      <h1>We are demanding <em>clean and healthy</em> food options in every hospital canteen in India.</h1>
       <div class="ctas">
         <button class="cta" data-open>
           <span class="ico">✍️</span>
@@ -333,6 +333,7 @@ textarea.short{min-height:64px}
         </button>
       </div>
       <div class="anon">🔒 100% anonymous: no name, no email, no phone number</div>
+      <h1>We are demanding <em>clean and healthy</em> food options in every hospital canteen in India.</h1>
     </div>
 
     <aside class="counter" aria-live="polite">
@@ -355,11 +356,11 @@ textarea.short{min-height:64px}
 
 <section class="band">
   <div class="wrap">
-    <h2>What we are <span>asking for</span></h2>
+    <h2>What we are <span>asking for</span>:</h2>
     <div class="demands">
-      <div class="dm"><div class="ic">🥗</div><div class="n">DEMAND 01</div><h3>At least 2 affordable healthy options</h3><p>Every canteen should serve at least two affordable, healthy food options, every day, alongside everything else on the menu.</p></div>
-      <div class="dm"><div class="ic">🧼</div><div class="n">DEMAND 02</div><h3>Clean and hygienic food</h3><p>Food should be cooked, stored and served in clean, hygienic conditions, with clean utensils and safe drinking water.</p></div>
-      <div class="dm"><div class="ic">📋</div><div class="n">DEMAND 03</div><h3>Calories and nutrition on the menu</h3><p>Canteen menus should show the calories and nutritional values of every item, so students can make informed choices.</p></div>
+      <div class="dm"><div class="n">DEMAND 01</div><h3>At least 2 affordable healthy options</h3><p>Every canteen should serve at least two affordable, healthy food options, every day, alongside everything else on the menu.</p></div>
+      <div class="dm"><div class="n">DEMAND 02</div><h3>Clean and hygienic food</h3><p>Food should be cooked, stored and served in clean, hygienic conditions, with clean utensils and safe drinking water.</p></div>
+      <div class="dm"><div class="n">DEMAND 03</div><h3>Calories and nutrition on the menu</h3><p>Canteen menus should show the calories and nutritional values of every item, so students can make informed choices.</p></div>
     </div>
   </div>
 </section>
@@ -380,27 +381,6 @@ textarea.short{min-height:64px}
     <div class="cities" id="cities"></div>
   </div>
 </section>
-
-<section class="celebs">
-  <div class="wrap">
-    <h2>Celebrities <span>supporting this movement</span></h2>
-    <p class="celebs-sub">Public voices backing the demand for hygienic, healthy canteens in every hospital.</p>
-    <ul class="celeb-list">
-      <li>Dia Mirza</li>
-      <li>Bhumi Pednekar</li>
-      <li>Siddhant Chaturvedi</li>
-      <li>Kuldeep Yadav</li>
-      <li>Rishabh Pant</li>
-    </ul>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap row">
-    <div><span class="logo sm"><img src="logo.png" width="300" height="480" alt="Canteen Sudharega India"></span><br><br>A movement for hygienic and healthy campus food.</div>
-    <div><b>Fully anonymous.</b> We never collect names, emails or phone numbers.<br>We publish only hospital names, cities, counts and average grades.<br>Reasons and photos are never shown publicly.</div>
-  </div>
-</footer>
 
 <div class="sticky" id="sticky"><button data-open>✍️ Sign the petition →</button></div>
 
@@ -1023,9 +1003,7 @@ function wireInstitutionLookup(){
   $("#city").addEventListener("change", () => { if (tidy(inst.value).length >= 2 && !chosen) search(); });
 }
 
-if ("IntersectionObserver" in window){
-  new IntersectionObserver(([en]) => $("#sticky").classList.toggle("hide", en.isIntersecting), { threshold: .1 }).observe($(".ctas"));
-}
+/* The sticky bar stays put on every screen, so signing is always one tap away. */
 // yoursite.com/#sign opens the form straight away (use this link in the video)
 function route(){ if (location.hash === "#sign") openSheet(); }
 window.addEventListener("hashchange", route);
@@ -1035,6 +1013,18 @@ document.addEventListener("pointerdown", e => {
 }, { passive: true });
 
 resetForm(); load(); route();
+
+/* Open the form on arrival so signing is the first thing on screen.
+   Once per browser session, and never on top of the thank-you screen,
+   so moving between the four pages does not reopen it each time. */
+(function openOnArrival(){
+  if (location.hash === "#sign") return;            // route() already opened it
+  let seen = false;
+  try { seen = sessionStorage.getItem("csi_autoopen") === "1"; } catch(e){}
+  if (seen) return;
+  try { sessionStorage.setItem("csi_autoopen", "1"); } catch(e){}
+  setTimeout(() => { if (!$("#scrim").classList.contains("open")) openSheet(); }, 700);
+})();
 startLiveRefresh();
 wireInstitutionLookup();
 </script>
